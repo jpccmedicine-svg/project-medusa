@@ -1,0 +1,865 @@
+/* ==========================================================================
+   Project Medusa - Design System & UI Styles
+   Tema Clínico Luminoso (Light Medical Theme) / Thumb Zone Optimization
+   ========================================================================== */
+
+:root {
+  --bg-primary: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f8fafc;
+  --bg-surface-hover: #f1f5f9;
+  --border-subtle: #e2e8f0;
+  --border-focus: #0284c7;
+
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  /* Antes #64748b (Slate 500, ~4.0:1 sobre blanco, insuficiente para texto normal
+     WCAG AA). Elevado al mínimo exigido por la auditoría de contraste. */
+  --text-dim: #475569;
+
+  /* Azul clínico principal */
+  --accent-cyan: #0284c7;
+  --accent-cyan-dark: #0369a1;
+  /* Teal dermatológico (BSA y métricas) */
+  --accent-teal: #0d9488;
+  /* Violeta ungueal (NAPSI) */
+  --accent-violet: #7c3aed;
+  --accent-violet-soft: #8b5cf6;
+  /* Verde esmeralda (remisión / leve) */
+  --accent-emerald: #059669;
+  --accent-emerald-soft: #10b981;
+  /* Ámbar (moderada) */
+  --accent-amber: #d97706;
+  /* Rojo clínico (moderada a grave) */
+  --accent-rose: #dc2626;
+
+  /* Colores de severidad elevados a Emerald/Amber/Red 800 (vs. 600 anterior) sobre sus
+     fondos 50 para superar 4.5:1 de contraste WCAG AA (auditoría de accesibilidad). */
+  --severity-mild: #065f46;
+  --severity-mild-bg: #ecfdf5;
+  --severity-mild-border: rgba(6, 95, 70, 0.25);
+  --severity-moderate: #92400e;
+  --severity-moderate-bg: #fffbeb;
+  --severity-moderate-border: rgba(146, 64, 14, 0.25);
+  --severity-severe: #991b1b;
+  --severity-severe-bg: #fef2f2;
+  --severity-severe-border: rgba(153, 27, 27, 0.25);
+
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 4px 6px -1px rgba(0, 0, 0, 0.04);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  --bottom-bar-height: 68px;
+  --top-bar-height: 60px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.45;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  touch-action: manipulation;
+}
+
+/* ==========================================================================
+   Top Header Bar
+   ========================================================================== */
+.app-header {
+  height: var(--top-bar-height);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.brand-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-back-btn {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--accent-cyan-dark);
+  font-weight: 700;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.header-back-btn:hover {
+  background: var(--bg-surface-hover);
+  border-color: var(--accent-cyan);
+}
+
+.brand-logo-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-teal));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 14px;
+  color: #ffffff;
+}
+
+.brand-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+.brand-badge {
+  font-size: 10px;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: var(--radius-full);
+  background: rgba(2, 132, 199, 0.1);
+  color: var(--accent-cyan-dark);
+  border: 1px solid rgba(2, 132, 199, 0.2);
+}
+
+.patient-badge-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+}
+
+.status-indicator-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--accent-emerald);
+}
+
+/* ==========================================================================
+   Main Content Layout
+   ========================================================================== */
+.app-main {
+  flex: 1;
+  padding: 16px;
+  padding-bottom: calc(var(--bottom-bar-height) + 20px);
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.prototype-view {
+  display: none;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+.prototype-view.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   Navegación de Vista: migas y botón '← Volver'
+   ========================================================================== */
+.view-toolbar {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.btn-back-link {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  color: var(--accent-cyan-dark);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 6px 2px;
+}
+
+.btn-back-link:hover {
+  color: var(--accent-cyan-dark);
+  text-decoration: underline;
+}
+
+.action-nav-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+@media (max-width: 420px) {
+  .action-nav-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Card System
+   ========================================================================== */
+.medusa-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: var(--card-shadow);
+}
+
+.card-header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   Hero Clinical Score Display (Glanceability)
+   ========================================================================== */
+.hero-score-box {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  background: var(--bg-surface-elevated);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 16px;
+}
+
+.hero-score-val {
+  font-family: var(--font-mono);
+  font-size: 38px;
+  font-weight: 800;
+  color: var(--accent-cyan);
+  line-height: 1;
+}
+
+.hero-score-meta {
+  text-align: right;
+}
+
+.severity-pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  margin-bottom: 4px;
+}
+
+.severity-pill.mild {
+  background: var(--severity-mild-bg);
+  color: var(--severity-mild);
+  border: 1px solid var(--severity-mild-border);
+}
+
+.severity-pill.moderate {
+  background: var(--severity-moderate-bg);
+  color: var(--severity-moderate);
+  border: 1px solid var(--severity-moderate-border);
+}
+
+.severity-pill.severe {
+  background: var(--severity-severe-bg);
+  color: var(--severity-severe);
+  border: 1px solid var(--severity-severe-border);
+}
+
+/* ==========================================================================
+   Thumb-Zone Interactive Anatomy & Button Grids
+   ========================================================================== */
+.anatomy-workspace {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .anatomy-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+.svg-container {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 280px;
+}
+
+.body-region {
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.body-region .region-path {
+  fill: #e2e8f0;
+  stroke: #94a3b8;
+  stroke-width: 2;
+  transition: all 0.2s ease;
+}
+
+.body-region .region-marker {
+  fill: var(--accent-cyan);
+  opacity: 0.7;
+}
+
+.body-region .region-label {
+  fill: var(--text-muted);
+  font-size: 11px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.body-region:hover .region-path,
+.body-region:focus .region-path {
+  fill: #dbeafe;
+  stroke: var(--accent-cyan);
+}
+
+.body-region.active .region-path {
+  fill: url(#regionGradActive) !important;
+  stroke: var(--accent-cyan-dark) !important;
+  stroke-width: 2.5;
+}
+
+.body-region.active .region-label {
+  fill: #ffffff;
+}
+
+/* Nail Quadrants SVG */
+.nail-quadrant {
+  cursor: pointer;
+  fill: #f1f5f9;
+  stroke: #cbd5e1;
+  stroke-width: 1.5;
+  transition: all 0.2s ease;
+}
+
+.nail-quadrant:hover {
+  fill: #e2e8f0;
+}
+
+.nail-quadrant.affected-bed {
+  fill: var(--accent-rose) !important;
+  fill-opacity: 0.85;
+}
+
+.nail-quadrant.affected-matrix {
+  fill: var(--accent-cyan) !important;
+  fill-opacity: 0.85;
+}
+
+.nail-quadrant.affected-both {
+  fill: var(--accent-violet) !important;
+  fill-opacity: 0.9;
+}
+
+.quadrant-label {
+  fill: var(--text-muted);
+  font-size: 9px;
+  font-family: var(--font-mono);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Large Tactile Selectors (Ergonomics > 48px)
+   ========================================================================== */
+.control-group {
+  margin-bottom: 14px;
+}
+
+.control-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.button-radio-row {
+  display: flex;
+  gap: 6px;
+}
+
+.tactile-btn {
+  flex: 1;
+  height: 48px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.tactile-btn:hover {
+  background: var(--bg-surface-hover);
+  border-color: #cbd5e1;
+}
+
+.tactile-btn:active {
+  transform: scale(0.96);
+}
+
+.tactile-btn.selected {
+  background: var(--accent-cyan);
+  border-color: var(--accent-cyan-dark);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.3);
+}
+
+.button-grid-bands {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.band-btn {
+  height: 46px;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2px;
+}
+
+.band-btn .band-pct {
+  font-size: 9px;
+  font-weight: normal;
+  color: var(--text-dim);
+}
+
+.band-btn.selected .band-pct {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Bottom Navigation Bar (Thumb Zone)
+   ========================================================================== */
+.thumb-nav-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--bottom-bar-height);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0 8px;
+  z-index: 50;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.nav-item-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  transition: all 0.15s ease;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.nav-item-btn svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+}
+
+.nav-item-btn:hover {
+  color: var(--text-muted);
+  background: var(--bg-surface-hover);
+}
+
+.nav-item-btn.active {
+  color: var(--accent-cyan-dark);
+  background: rgba(2, 132, 199, 0.1);
+}
+
+.nav-item-btn.active svg {
+  stroke: var(--accent-cyan);
+}
+
+/* ==========================================================================
+   Action Buttons & Clinical Badges
+   ========================================================================== */
+.btn-primary {
+  width: 100%;
+  height: 50px;
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-cyan-dark));
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 15px;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 2px 10px rgba(2, 132, 199, 0.25);
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  opacity: 0.95;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+}
+
+.btn-secondary {
+  height: 44px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  padding: 0 16px;
+  font-weight: 600;
+}
+
+.btn-secondary:hover {
+  background: var(--bg-surface-hover);
+  border-color: #cbd5e1;
+}
+
+/* Data Completeness Banner */
+.completeness-banner {
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.completeness-banner.verified {
+  background: var(--severity-mild-bg);
+  border: 1px solid var(--severity-mild-border);
+  color: var(--severity-mild);
+}
+
+.completeness-banner.warning {
+  background: var(--severity-moderate-bg);
+  border: 1px solid var(--severity-moderate-border);
+  color: var(--severity-moderate);
+}
+
+/* Charts and Canvas */
+.chart-canvas-box {
+  width: 100%;
+  height: 240px;
+  position: relative;
+  margin: 12px 0;
+}
+
+/* Code and Clinical Reports */
+.clinical-report-preview {
+  background: #f8fafc;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-main);
+  white-space: pre-wrap;
+  line-height: 1.6;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+/* ==========================================================================
+   Clinical Photography & EXIF Sanitization UI
+   ========================================================================== */
+.photo-upload-zone {
+  border: 2px dashed var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  text-align: center;
+  background: var(--bg-surface-elevated);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-bottom: 14px;
+}
+
+.photo-upload-zone:hover {
+  border-color: var(--accent-cyan);
+  background: #f0f9ff;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.photo-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.photo-thumb {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  background: #f1f5f9;
+}
+
+.photo-card-info {
+  padding: 8px;
+  font-size: 11px;
+}
+
+.photo-region-badge {
+  font-weight: 700;
+  color: var(--accent-cyan-dark);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.exif-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: var(--radius-full);
+  background: var(--severity-mild-bg);
+  color: var(--severity-mild);
+  border: 1px solid var(--severity-mild-border);
+  margin-top: 4px;
+}
+
+.btn-remove-photo {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: rgba(15, 23, 42, 0.7);
+  color: #ffffff;
+  border: none;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+/* ==========================================================================
+   Modal Dialogs (Nuevo Paciente / Opciones)
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.modal-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  max-width: 480px;
+  width: 100%;
+  padding: 20px;
+  animation: modalEnter 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalEnter {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.form-input, .form-select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  color: var(--text-main);
+  background: var(--bg-surface);
+  font-family: var(--font-sans);
+}
+
+.form-input:focus, .form-select:focus {
+  outline: none;
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+/* ==========================================================================
+   Print / PDF Export Styles (@media print)
+   ========================================================================== */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 12pt !important;
+  }
+
+  .app-header,
+  .thumb-nav-bar,
+  .view-toolbar,
+  #btn-header-back,
+  #btn-summary-back,
+  #btn-save-to-history,
+  #btn-goto-evolution,
+  #btn-copy-report,
+  #btn-print-report,
+  .photo-upload-zone,
+  .btn-remove-photo {
+    display: none !important;
+  }
+
+  .app-main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .prototype-view {
+    display: none !important;
+  }
+
+  .prototype-view.active {
+    display: block !important;
+  }
+
+  .medusa-card {
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    margin-bottom: 12pt !important;
+    page-break-inside: avoid;
+  }
+
+  .clinical-report-preview {
+    max-height: none !important;
+    overflow: visible !important;
+    border: 1px solid #cbd5e1 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10pt !important;
+  }
+
+  .photo-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+
+  .photo-thumb {
+    height: 120pt !important;
+  }
+}

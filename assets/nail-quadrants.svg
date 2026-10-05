@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 320" width="100%" height="100%" class="nail-quadrants-svg" role="img" aria-label="Esquema anatómico interactivo de la uña con 4 cuadrantes (NAPSI)">
+  <defs>
+    <filter id="nailShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- Contorno anatómico del dedo -->
+  <path d="M 40 310 L 40 180 C 40 80 70 20 130 20 C 190 20 220 80 220 180 L 220 310 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2" />
+
+  <!-- Lámina ungueal base -->
+  <rect x="58" y="70" width="144" height="190" rx="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#nailShadow)"/>
+
+  <!-- Lúnula (Área de la matriz proximal) -->
+  <path d="M 85 240 C 95 205 165 205 175 240 Z" fill="#7c3aed" fill-opacity="0.15" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="3,3"/>
+  <text x="130" y="228" fill="#7c3aed" font-size="10" font-family="sans-serif" text-anchor="middle" font-weight="bold">MATRIZ (Lúnula)</text>
+
+  <!-- Cuadrante I: Proximal Medial -->
+  <path id="nail-q1" class="nail-quadrant" data-quadrant="1" d="M 62 165 L 128 165 L 128 238 C 100 238 72 230 62 210 Z" />
+  
+  <!-- Cuadrante II: Proximal Lateral -->
+  <path id="nail-q2" class="nail-quadrant" data-quadrant="2" d="M 132 165 L 198 165 L 198 210 C 188 230 160 238 132 238 Z" />
+
+  <!-- Cuadrante III: Distal Medial -->
+  <path id="nail-q3" class="nail-quadrant" data-quadrant="3" d="M 62 160 L 128 160 L 128 74 C 95 76 66 100 62 135 Z" />
+
+  <!-- Cuadrante IV: Distal Lateral -->
+  <path id="nail-q4" class="nail-quadrant" data-quadrant="4" d="M 132 160 L 198 160 L 198 135 C 194 100 165 76 132 74 Z" />
+
+  <!-- Ejes divisorios de cuadrantes -->
+  <line x1="130" y1="72" x2="130" y2="248" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4"/>
+  <line x1="60" y1="162" x2="200" y2="162" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4"/>
+
+  <!-- Etiquetas de cuadrantes -->
+  <text x="95" y="125" class="quadrant-label" text-anchor="middle">Q3 (Dist-Med)</text>
+  <text x="165" y="125" class="quadrant-label" text-anchor="middle">Q4 (Dist-Lat)</text>
+  <text x="95" y="195" class="quadrant-label" text-anchor="middle">Q1 (Prox-Med)</text>
+  <text x="165" y="195" class="quadrant-label" text-anchor="middle">Q2 (Prox-Lat)</text>
+
+  <!-- Borde libre distal de la uña -->
+  <path d="M 65 95 C 85 68 175 68 195 95" fill="none" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+</svg>
