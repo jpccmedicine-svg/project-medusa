@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Project Medusa - Design System & UI Styles
+   Psoricalc - Design System & UI Styles
    Tema Clínico Luminoso (Light Medical Theme) / Thumb Zone Optimization
    ========================================================================== */
 
@@ -240,7 +240,7 @@ body {
 /* ==========================================================================
    Card System
    ========================================================================== */
-.medusa-card {
+.psoricalc-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
@@ -423,6 +423,322 @@ body {
   font-size: 9px;
   font-family: var(--font-mono);
   pointer-events: none;
+}
+
+/* ==========================================================================
+   NAPSI: Dibujo Interactivo de la Uña (4 cuadrantes) y Selector de 10 Uñas
+   Colores de estado como atributos SVG en línea (prototypes/napsi.js):
+   inactivo #f8fafc/#94a3b8 · matriz #7c3aed/#5b21b6 · lecho #dc2626/#991b1b
+   ========================================================================== */
+.napsi-nail-panel {
+  margin-top: 14px;
+  padding: 10px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.napsi-nail-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.napsi-nail-panel-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.napsi-score-breakdown {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.napsi-clear-btn {
+  flex-shrink: 0;
+  font-size: 12px;
+  padding: 0 12px;
+  color: var(--severity-severe);
+  white-space: nowrap;
+}
+
+.napsi-hint {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+}
+
+/* Matriz y Lecho en paralelo: 2 columnas >= 340px, 1 columna < 340px */
+.nail-dual-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.nail-layer-card {
+  min-width: 0;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+}
+
+.nail-layer-card.layer-matrix {
+  background: rgba(124, 58, 237, 0.06);
+  border: 1px solid rgba(124, 58, 237, 0.3);
+}
+
+.nail-layer-card.layer-bed {
+  background: rgba(220, 38, 38, 0.05);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+}
+
+.nail-layer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.nail-layer-title {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.layer-matrix .nail-layer-title,
+.layer-matrix .nail-layer-score {
+  color: #5b21b6;
+}
+
+.layer-bed .nail-layer-title,
+.layer-bed .nail-layer-score {
+  color: #991b1b;
+}
+
+.nail-layer-score {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.nail-layer-signs {
+  font-size: 10px;
+  line-height: 1.35;
+  color: var(--text-dim);
+  margin: 2px 0 6px;
+}
+
+.nail-svg-caption {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-align: center;
+  margin: 2px 0;
+}
+
+.nail-svg {
+  display: block;
+  width: 100%;
+  max-width: 180px;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  margin: 0 auto;
+  overflow: visible;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (min-width: 340px) {
+  .nail-dual-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nail-svg {
+    max-width: 220px;
+  }
+}
+
+/* Móvil estrecho: menos relleno para que cada cuadrante supere 56x64 px a 375px */
+@media (max-width: 420px) {
+  .napsi-nail-panel,
+  .nail-layer-card {
+    padding: 6px;
+  }
+}
+
+.nail-quadrant-hit {
+  cursor: pointer;
+  outline: none;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Zona táctil: una cuarta parte completa del dibujo, aunque sea transparente */
+.nail-quadrant-hitbox {
+  pointer-events: all;
+}
+
+.nail-quadrant-label {
+  font-family: var(--font-sans);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nail-quadrant-hit:not(.is-active):hover .nail-quadrant-shape {
+    fill: #e0f2fe;
+  }
+}
+
+.nail-quadrant-hit:focus-visible .nail-quadrant-shape {
+  stroke: var(--accent-cyan);
+  stroke-width: 4;
+}
+
+/* Selector de 10 uñas agrupado por manos */
+.napsi-hands {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.napsi-hand-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.napsi-hand-subtotal {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent-violet);
+}
+
+.napsi-finger-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.napsi-finger-btn {
+  min-height: 52px;
+  padding: 4px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.napsi-finger-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.napsi-finger-score {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-dim);
+}
+
+.napsi-finger-btn.is-affected {
+  background: #f5f3ff;
+  border-color: #c4b5fd;
+}
+
+.napsi-finger-btn.is-affected .napsi-finger-score {
+  color: #5b21b6;
+}
+
+.napsi-finger-btn.is-active {
+  background: #e0f2fe;
+  border-color: var(--accent-cyan-dark);
+  box-shadow: inset 0 0 0 1px var(--accent-cyan-dark), 0 0 0 3px rgba(2, 132, 199, 0.18);
+}
+
+.napsi-finger-btn:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+.napsi-nail-stepper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.napsi-nail-stepper .btn-secondary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.napsi-totals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.napsi-total-tile {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.napsi-total-tile b {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-main);
+}
+
+.napsi-total-main {
+  grid-column: 1 / -1;
+  background: rgba(124, 58, 237, 0.08);
+  border-color: rgba(124, 58, 237, 0.35);
+  font-weight: 700;
+}
+
+.napsi-total-main b {
+  font-size: 16px;
+  color: #5b21b6;
 }
 
 /* ==========================================================================
@@ -839,7 +1155,7 @@ body {
     display: block !important;
   }
 
-  .medusa-card {
+  .psoricalc-card {
     border: 1px solid #cbd5e1 !important;
     box-shadow: none !important;
     margin-bottom: 12pt !important;

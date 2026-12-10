@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Psoricalc">
+  <title>Psoricalc</title>
+  <defs>
+    <linearGradient id="psoricalcIconBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+  </defs>
+  <!-- Fondo con esquinas redondeadas y gradiente azul clínico -->
+  <rect width="512" height="512" rx="112" fill="url(#psoricalcIconBg)"/>
+  <!-- Letra "P" trazada como path (independiente de las fuentes instaladas) -->
+  <path fill="#ffffff" fill-rule="evenodd" d="M150 116 H268 C324 116 362 152 362 206 C362 260 324 296 268 296 H210 V396 H150 Z M210 168 V244 H262 C286 244 300 229 300 206 C300 183 286 168 262 168 Z"/>
+</svg>

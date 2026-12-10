@@ -3,7 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Project Medusa | Suite de Evaluación Clínica Dermatológica</title>
+  <title>Psoricalc | Suite de Evaluación Clínica Dermatológica</title>
+  <meta name="description" content="Psoricalc: suite clínica local-first para la evaluación cuantitativa de la psoriasis (BSA, PASI, NAPSI) y su seguimiento longitudinal. Datos cifrados en el dispositivo, cero telemetría.">
+  <meta name="application-name" content="Psoricalc">
+  <meta name="apple-mobile-web-app-title" content="Psoricalc">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#0284c7">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="assets/icon-psoricalc.svg">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -14,16 +22,16 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
         <span>Volver</span>
       </button>
-      <div class="brand-logo-icon">M</div>
+      <div class="brand-logo-icon">P</div>
       <div>
-        <div class="brand-title">Project Medusa</div>
+        <div class="brand-title">Psoricalc</div>
       </div>
       <span class="brand-badge">Beta v0.1</span>
     </div>
 
     <div class="patient-badge-card">
       <span class="status-indicator-dot" title="Almacenamiento Local Cifrado Activo"></span>
-      <span style="font-weight:600; color:var(--text-main);">MED-9402</span>
+      <span id="header-patient-id" style="font-weight:600; color:var(--text-main);">MED-9402</span>
       <span id="header-pasi-val" style="color:var(--accent-cyan); font-family:var(--font-mono); font-weight:700; border-left:1px solid var(--border-subtle); padding-left:6px;">PASI 14.8</span>
     </div>
   </header>

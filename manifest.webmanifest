@@ -1,0 +1,19 @@
+{
+  "name": "Psoricalc",
+  "short_name": "Psoricalc",
+  "description": "Suite clínica local-first para la evaluación cuantitativa de la psoriasis (BSA, PASI, NAPSI) y su seguimiento longitudinal. Datos cifrados en el dispositivo, cero telemetría.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0284c7",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "assets/icon-psoricalc.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
